@@ -1,6 +1,7 @@
 
-import express from "express";
+import express, { type Request, type Response } from "express";
 import cors from "cors";
+import { pool } from "./db";
 
 const app = express();
 
@@ -9,6 +10,11 @@ app.use(express.json());
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
+});
+
+app.get("/api/health/db", async (req: Request, res: Response) => {
+  const result = await pool.query("select now() as time");
+  res.json({ status: "ok", time: result.rows[0].time });
 });
 
 app.listen(3000, () => {

@@ -8,6 +8,20 @@
       "when": 1796495082912,
       "tag": "0000_init_auth_and_nijis",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796567442806,
+      "tag": "0001_add_sources_and_content_items",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796567578057,
+      "tag": "0002_add_content_search_vector",
+      "breakpoints": true
     }
   ]
 }

@@ -16,3 +16,23 @@ nijisRouter.get("/", async (_req, res) => {
 
   res.json(rows);
 });
+
+nijisRouter.post("/", async (req, res) => {
+  const { title, description } = req.body ?? {};
+
+  if (typeof title !== "string" || title.trim() === "") {
+    res.status(400).json({ error: "title is required" });
+    return;
+  }
+
+  const [created] = await db
+    .insert(nijis)
+    .values({
+      userId: DEV_USER_ID,
+      title: title.trim(),
+      description: typeof description === "string" ? description.trim() : "",
+    })
+    .returning();
+
+  res.status(201).json(created);
+});
